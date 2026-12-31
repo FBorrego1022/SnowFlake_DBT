@@ -5,7 +5,7 @@ with bike as (
     start_station_name as Station_Name,
     start_lat as Station_Lat,
     start_lng as Station_Long
-    from {{ source('demo', 'bike') }}
+    from {{ ref('stg_bike') }}
     where started_at != 'started_at'
 )
 

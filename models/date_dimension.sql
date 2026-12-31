@@ -8,7 +8,7 @@ with cte as (
         month(to_timestamp(started_at)),
         {{get_season('started_at')}} as Station_of_year,
         {{function1('started_at')}}
-    from {{ source('demo', 'bike') }}
+    from {{ ref('stg_bike') }}
     where started_at != 'started_at'
 )
 
