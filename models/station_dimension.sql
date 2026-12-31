@@ -6,6 +6,7 @@ with bike as (
     start_lat as Station_Lat,
     start_lng as Station_Long
     from {{ source('demo', 'bike') }}
+    where started_at != 'started_at'
 )
 
 select * from bike
